@@ -1,7 +1,10 @@
 [project]
 name = "fort-drop-map"
 version = "0.1.0"
-description = "Add your description here"
+description = "Local Fortnite drop calculator — map overlay with bus line and glide paths"
 readme = "README.md"
-requires-python = ">=3.13"
-dependencies = []
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+]
