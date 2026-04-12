@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fort drop map</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="logo">Drop map</h1>
+      <p class="tagline">Local bus route · best glider deploy for your drop</p>
+    </header>
+
+    <main class="stage">
+      <div class="map-frame">
+        <div class="map-tools" aria-label="Map tools">
+          <button type="button" id="btn-reset-bus" class="icon-btn" title="Reset bus route">↺</button>
+          <button
+            type="button"
+            id="btn-place-target"
+            class="icon-btn"
+            title="Click map to place landing target"
+            aria-pressed="false"
+          >
+            ⌖
+          </button>
+        </div>
+        <p class="map-banner" id="map-banner">Set landing target, then find best drop</p>
+
+        <div id="map-wrap">
+          <div id="map-placeholder" class="visible">
+            <div>
+              <strong>No map image found.</strong><br />
+              Add <code>assets/map.webp</code> or <code>assets/map.png</code> and refresh.
+            </div>
+          </div>
+          <picture id="map-picture">
+            <source srcset="/assets/map.webp" type="image/webp" />
+            <img
+              id="map-img"
+              class="hidden"
+              src="/assets/map.png"
+              alt="Fortnite island map"
+            />
+          </picture>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+        </div>
+
+        <button type="button" id="btn-find-drop" class="btn-primary" disabled>
+          Find best drop
+        </button>
+      </div>
+    </main>
+
+    <section class="side-panel">
+      <div class="row">
+        <label class="field-label">
+          Jump to saved POI
+          <select id="poi-select" aria-label="Load saved POI onto map"></select>
+        </label>
+      </div>
+      <p class="hint">
+        Click <strong>⌖</strong> (or turn on place mode), then tap the map where you want to
+        <strong>land</strong>. Drag the white dashed line to match the battle bus. Press
+        <strong>Find best drop</strong> to show where to pull glider (yellow) and jump (red).
+      </p>
+      <label class="field-label checkbox-label">
+        <input type="checkbox" id="chk-poi-mode" />
+        Log clicks as JSON for <code>data/pois.json</code>
+      </label>
+      <textarea id="coord-log" readonly rows="3" placeholder="Logged coordinates appear here"></textarea>
+      <div class="legend compact">
+        <span><i class="swatch" style="background: #fff; border: 1px solid #555"></i> Bus route</span>
+        <span><i class="swatch" style="background: #fff"></i> Landing target</span>
+        <span><i class="swatch" style="background: #facc15"></i> Pull glider here</span>
+        <span><i class="swatch" style="background: #ef4444"></i> Jump from bus</span>
+      </div>
+      <p class="hint warn" id="no-path-msg" hidden>
+        No feasible path for this bus and target — adjust the line or target (or tune
+        <code>web/config.js</code>).
+      </p>
+      <p class="disclaimer">Not affiliated with Epic Games.</p>
+    </section>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
